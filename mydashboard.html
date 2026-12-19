@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard</title>
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: black;
+      color: white;
+      overflow-x: hidden;      
+    }
+
+    main {
+      display: flex;
+      gap: 20px;
+      min-height: 100vh;
+    }
+
+    .first-menu {
+      background-color: rgb(3, 83, 3);
+      padding: 20px;
+      width: 250px;
+      min-width: 250px;
+      min-height: 100%;
+      color: rgb(203, 203, 203);
+      flex-shrink: 0;
+    }
+
+    .logo-name {
+      margin-top: 20px;
+    }
+
+    header h1 {
+      color: white;
+    }
+
+    .first-menu p {
+      margin: 50px 0 15px;
+      font-weight: bold;
+    }
+
+    .nav,
+    .sec-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .nav a,
+    .sec-nav a {
+      color: rgb(203, 203, 203);
+      text-decoration: none;
+      padding-left: 20px;
+      transition: 0.3s;
+    }
+
+    .dash,
+    .nav a:hover,
+    .sec-nav a:hover {
+      padding: 15px 10px;
+      background-color: black;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .phone-menu {
+      display: none;
+    }
+
+
+
+    .sections {
+      flex: 1;
+      min-width: 0;
+      padding-right: 20px;
+      padding-bottom: 50px;
+    }
+
+    .sec-A {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      gap: 15px;
+    }
+
+    .profile {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .profile-img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .intro {
+      margin-top: 30px;
+    }
+
+    .intro h1 {
+      color: green;
+      margin-bottom: 10px;
+    }
+
+    .logo-name2 {
+      display: none;
+    }
+
+    .line {
+      display: none;
+    }
+
+    .sec-B {
+      display: flex;
+      background-color: green;
+      padding: 30px;
+      margin: 30px 0;
+      gap: 20px;
+      flex-wrap: wrap;
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .location,
+    .date {
+      flex: 1 1 250px;
+      min-width: 0;
+      width: 100%;
+      height: 45px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgb(0, 0, 0);
+    }
+
+    .sec-B button {
+      padding: 0 20px;
+      height: 40px;
+      border: none;
+      cursor: pointer;
+      background-color: black;
+      color: white;
+      flex-shrink: 0;
+      border-radius: 10px;
+    }
+
+    .sec-C{
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .booking-total{
+      background-color: green;
+      padding: 20px;
+      flex: 1 1 200px;
+      min-width: 0px;
+      border-radius: 10px;
+    }
+
+    .booking-total h4{
+      margin-bottom: 20px;
+      color: rgb(190, 190, 190);
+    }
+
+    .sec-D{
+      margin-top: 40px;
+
+    }
+
+    .places-box{
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .places{
+      background-color: rgb(249, 249, 249);
+      border-radius: 20px;
+      margin-top: 15px;
+      color: green;
+    }
+
+    .places img{
+      width: 310px;
+      height: 150px;
+      object-fit: cover;
+      border-top-left-radius: 20px;
+    }
+
+    .places p{
+      margin-left: 10px;
+      margin-bottom: 10px;
+    }
+
+    .detail{
+      display: flex;
+      justify-content: space-between;
+      margin: 10px;
+    }
+
+    .phone-nav {
+      display: none;
+    }
+
+
+
+    @media (max-width: 600px) {
+
+      main {
+        display: block;
+        padding-bottom: 100px;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: black;
+      }
+
+      .logo-name2 {
+        color: green;
+        position: fixed;
+        top: 20px;
+        left: 10px;
+        display: block;
+        z-index: 10;
+      }
+
+      .phone-menu {
+        display: flex;
+        background-color: green;
+        padding: 15px 25px;
+        align-items: center;
+        position: fixed;
+        top: 10px;
+        right: 20px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        border: none;
+        z-index: 30;
+      }
+
+      .phone-menu:active {
+        background-color: rgb(0, 171, 0);
+      }
+
+      .first-menu {
+        display: none;
+        position: fixed;
+        top: 0px;
+        left: 0px;
+        width: 250px;
+        min-width: 0;
+        height: calc(100vh - 0px);
+        min-height: 0;
+        overflow-y: auto;
+        z-index: 20;
+      }
+
+      .first-menu.show {
+        display: block;
+      }
+
+      .sec-A {
+        margin-top: 95px;
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+
+      .sec-A h2 {
+        font-size: 30px;
+      }
+
+      .profile {
+        gap: 10px;
+      }
+
+      .profile-img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .profile h3 {
+        font-size: 15px;
+      }
+
+      .phone-header{
+        background-color: green;
+      }
+
+      .line {
+        display: block;
+        width: calc(100% - 44px);
+        border: 1px solid white;
+        position: fixed;
+        top: 70px;
+        left: 22px;
+        z-index: 5;
+      }
+
+      .intro {
+        margin-top: 30px;
+        max-width: 100%;
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+
+      .intro h1 {
+        font-size: 26px;
+      }
+
+      .intro p {
+        font-size: 14px;
+      }
+
+      .sec-B {
+        width: auto;
+        margin: 25px 15px;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .location,
+      .date {
+        width: 100%;
+        flex: none;
+        min-width: 0;
+        max-width: none;
+      }
+
+      .sec-B button {
+        width: 100%;
+      }
+
+      .phone-nav {
+        display: flex;
+        background-color: green;
+        align-items: center;
+        justify-content: space-around;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        top: auto;
+        gap: 10px;
+        padding: 10px;
+        width: 100%;
+        z-index: 15;
+      }
+
+      .phone-nav img {
+        height: 60px;
+        width: 60px;
+        border-radius: 25px;
+        object-fit: cover;
+        cursor: pointer;
+      }
+
+      .img-head {
+        margin-top: -45px;
+        outline: 15px solid green;
+      }
+
+      .sec-C{
+        margin-left: 20px;
+      }
+
+      .booking-total{
+        flex: 1 1 150px;
+      }
+
+      .places-box{
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .sec-D h1{
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main>
+
+    <header>
+
+      <nav class="first-menu">
+
+        <h1 class="logo-name">JUSTIFY.</h1>
+
+        <p>MENU</p>
+
+        <div class="nav">
+
+          <a class="dash a" href="">Dashboard</a>
+          <a href="">Explore Destination</a>
+          <a href="">My Booking</a>
+          <a href="">Saved Places</a>
+          <a href="">Travel History</a>
+
+        </div>
+
+        <p class="account">ACCOUNT</p>
+
+        <div class="sec-nav">
+
+          <a href="">Setting</a>
+          <a href="login.html">Log Out</a>
+
+        </div>
+
+      </nav>
+      <div class="phone-header">
+        <h1 class="logo-name2">JUSTIFY.</h1>
+        <button class="phone-menu">Menu</button>
+      </div>
+
+    </header>
+
+
+    <section class="sections">
+
+      <div class="line"></div>
+
+      <div class="sec-A">
+
+        <div>
+          <h2>Dashboard</h2>
+        </div>
+
+        <div class="profile">
+
+          <img
+            class="profile-img"
+            src="images/home (2).jpg"
+            alt="Profile"
+          >
+
+          <h3>User</h3>
+
+        </div>
+
+      </div>
+
+
+      <div class="intro">
+
+        <h1>Welcome back, Traveler!</h1>
+
+        <p>Where would you like to explore next?</p>
+
+      </div>
+
+
+      <div class="sec-B">
+
+        <input
+          type="text"
+          class="location"
+          placeholder="Enter destination"
+        >
+
+        <input
+          type="date"
+          class="date"
+        >
+
+        <button>Search trips</button>
+
+      </div>
+
+      <div class="sec-C">
+        <div class="booking-total">
+          <h4>
+            Total Booking
+          </h4>
+          <h1>
+            08
+          </h1>
+        </div>
+
+        <div class="booking-total">
+          <h4>
+            Upcoming Trips
+          </h4>
+          <h1>
+            02
+          </h1>
+        </div>
+
+        <div class="booking-total">
+          <h4>
+            Saved Destination
+          </h4>
+          <h1>
+            12
+          </h1>
+        </div>
+        
+      </div>
+
+      <div class="sec-D">
+        <h1>Popular Destination</h1>
+        <div class="places-box">
+          <div class="places">
+            <img src="images/home (3).jpg
+            " alt="">
+            <div class="detail">
+              <h2>Paris</h2>
+              <h3>$400</h3>
+            </div>
+            <p>France . starting price</p>
+          </div>
+
+          <div class="places">
+            <img src="images/home (5).jpg" alt="">
+            <div class="detail">
+              <h2>New York</h2>
+              <h3>$300</h3>
+            </div>
+            <p>United State . starting price</p>
+          </div>
+
+          <div class="places">
+            <img src="images/home (6).jpg" alt="">
+            <div class="detail">
+              <h2>Dubai</h2>
+              <h3>$400</h3>
+            </div>
+            <p>UAE . starting price</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <div class="phone-nav">
+
+      <img src="images/home (7).jpg" alt="">
+
+      <img
+        class="img-head"
+        src="images/home (1).jpg"
+        alt=""
+      >
+
+      <img src="images/home (2).jpg" alt="">
+
+    </div>
+
+
+  </main>
+
+
+  <script>
+
+    const sideBar = document.querySelector(".first-menu");
+    const phoneNav = document.querySelector(".phone-menu");
+
+    phoneNav.addEventListener("click", function() {
+
+      sideBar.classList.toggle("show");
+
+    });
+
+  </script>
+
+</body>
+</html>

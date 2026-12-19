@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login page</title>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body{
+      background-color: black;
+      color: white;
+    }
+
+    form{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 100px;
+    }
+    .login-stn{
+      border: 2px solid green;
+      display: flex;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+    .left-side{
+      text-align: center;
+      background-color: white;
+      color: black;
+      width: 300px;
+      padding: 10px 20px 30px 20px;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+    .logo-con{
+      width: 200px;
+      height: 200px;
+      border: 2px solid green;
+      border-radius: 10px;
+      margin-top: 10px;
+      margin-left: 30px;
+      margin-bottom: 20px;
+    }
+    .logo{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      transform: rotate(8deg);
+      transition: 0.5s;
+    }
+    .logo:hover{
+      transform: rotate(0deg);
+    }
+    .description{
+      text-align: center;
+      margin-top: 20px;
+      color: green;
+    }
+    .main-side{
+      padding: 20px;
+
+    }
+    .main-title{
+      margin-bottom: 20px;
+      color: rgb(0, 182, 0);
+    }
+    .email, .password-lb{
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .email-input, .password{
+      width: 300px;
+      height: 30px;
+      border: 1px solid gray;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+    .summit-btn{
+      margin-top: 20px;
+      padding: 10px 50px;
+      margin-bottom: 20px;
+      border: 2px solid green;
+      background-color: transparent;
+      color: white ;
+      font-weight: bold;
+      transition: 0.5s;
+    }
+    .summit-btn:hover{
+      background-color: white;
+      color: green;
+    }
+    .google-btn{
+      margin-top: 20px;
+      padding: 10px 80px;
+      background-color: green;
+      border: 2px solid white;
+      border-radius: 10px;
+      color: white ;
+      font-weight: bold;
+      transition: 0.5s;
+    }
+    .google-btn:hover{
+      background-color: rgb(0, 175, 0);
+    }
+
+    @media (max-width: 600px){
+      .left-side{
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <form class="form">
+      <div class="login-stn">
+        <div class="left-side">
+          <div class="logo-con">
+            <img class="logo" src="images/img4.png" alt="">
+          </div>
+          <h1 class="logo-name">JUSTIFY</h1>
+          <h3 class="description">
+            We make travel experience much more better than you think
+          </h3>
+        </div>
+
+        <div class="main-side">
+          <h1 class="main-title">Login Form</h1>
+          <label class="email" for="email">Email</label><br>
+          <input class="email-input" type="email"><br>
+
+          <label class="password-lb" for="password">Password</label><br>
+          <input type="password" class="password"><br>
+
+          <input class="show-password" type="checkbox">
+          <label for="checkbox">Show Password</label><br>
+
+          <button class="summit-btn">LOG IN</button><br>
+
+          <h4 class="main-desc">If you don't have an account <a href="">SIGN UP</a></h4>
+
+          <button class="google-btn">Continue with Google</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+
+  <script>
+    const email = document.querySelector(".email-input");
+    const password = document.querySelector(".password");
+    const showPassword = document.querySelector(".show-password");
+    const summitButton = document.querySelector(".summit-btn");
+
+    summitButton.addEventListener("click", function(e){
+      e.preventDefault();
+      if(email !== "" && password !== ""){
+        window.location.href="mydashboard.html";
+      }
+    });
+
+    showPassword.addEventListener("click", function () {
+      if (showPassword.checked){
+        password.type = "text";
+      } else{
+        password.type = "password";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Justify</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: black;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 10px;
+        position: absolute;
+        color: white;
+        width: 100%;
+        box-sizing: border-box;
+        box-shadow: 0px 1px 2px rgb(255, 255, 255);
+      }
+      header a {
+        color: rgb(255, 255, 255);
+        text-decoration: none;
+        text-align: center;
+        font-size: 1.2rem;
+        margin-left: 10px;
+        font-weight: bold;
+        padding-bottom: 8px;
+        transition: 0.8s;
+      }
+      header a:hover {
+        padding: 10px 20px;
+        border: 2px dashed rgb(5, 239, 5);
+      }
+      .header-btn1 {
+        padding: 10px 30px;
+        background-color: rgb(2, 215, 2);
+        border: 2px solid white;
+        color: white;
+        font-size: 1rem;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: 0.5s;
+      }
+      nav {
+        display: flex;
+        gap: 340px;
+        align-items: center;
+      }
+      .header-btn1:hover {
+        background-color: white;
+        border: 2px solid green;
+        color: rgb(0, 0, 0);
+      }
+      .phone-nav {
+        display: none;
+      }
+      .hero {
+        width: 100%;
+        height: 600px;
+        background-color: gray;
+        display: flex;
+        position: relative;
+        box-shadow: inset 0px 60px 10px black;
+      }
+      .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(40%);
+      }
+      .hero-content{
+        top: 155px;
+        left: 120px;
+        max-width: 450px;
+        position: absolute;
+        color: white;
+        box-shadow: 0px 0px 8px white;
+        padding: 40px;
+        border-radius: 20px;
+        animation: hero 1.8s ease-in-out infinite;
+        z-index: 20;
+      }
+
+      
+      /*
+        @keyframes hero {
+        0% {
+          transform: translateY(0%);
+        }
+        50% {
+          transform: translateY(5%);
+        }
+        100% {
+          transform: translateY(0%);
+        }
+      }
+      */
+      
+      .hero-title {
+        color: rgb(0, 184, 0);
+      }
+      .hero-desc {
+        margin-top: 20px;
+        max-width: 350px;
+        margin-bottom: 20px;
+        font-style: italic;
+        font-weight: bold;
+      }
+      .hero-search-bar {
+        height: 39px;
+        width: 220px;
+        padding-left: 20px;
+        border-radius: 20px;
+        border: 2px solid white;
+        background-color: black;
+        color: white;
+      }
+      .hero-button {
+        padding: 10px 30px;
+        background-color: black;
+        color: white;
+        border-radius: 20px;
+        border: 2px solid green;
+        transition: 0.5s;
+      }
+      .hero-button:hover {
+        background-color: transparent;
+      }
+      .sec-stn{
+        background-color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        padding: 0px 30px;
+
+      }
+      .services-image{
+        height: 350px;
+        width: 200px;
+
+      }
+      .service-imgs{
+        display: flex;
+        gap: 20px;
+        margin-top: -50px;
+        z-index: 30;
+      }
+      .ser-img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 3px solid green;
+      }
+      .services-content h1{
+        color: green;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        border-top: 2px solid white;
+        padding-top: 20px;
+      }
+      .services-content p{
+        margin-top: 20px;
+        font-style: italic;
+        padding-bottom: 20px;
+        border-bottom: 2px solid white;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          justify-content: space-between;
+          gap: 170px;
+        }
+        header a {
+          font-size: 1.5rem;
+        }
+        .phone-nav {
+          display: flex;
+          padding: 10px 30px;
+          background-color: transparent;
+          border: 2px solid rgb(0, 230, 0);
+          color: rgb(0, 228, 0);
+          font-weight: bold;
+          cursor: pointer;
+          transition: 0.5s;
+        }
+        .header-btn1 {
+          padding: 15px 100px;
+          margin-top: 10px;
+          font-size: 1rem;
+        }
+        .phone-nav:hover {
+          background-color: black;
+          border: 2px solid gray;
+        }
+        .navigation.show {
+          display: flex;
+        }
+        .navigation {
+          position: fixed;
+          display: none;
+          flex-direction: column;
+          gap: 10px;
+          background-color: gray;
+          padding: 20px 30px;
+          width: 100%;
+          top: 60px;
+          align-items: center;
+          border-radius: 20px;
+          z-index: 100;
+        }
+        nav div {
+          display: flex;
+          gap: 20px;
+          flex-direction: column;
+        }
+        .hero-content {
+          top: 150px;
+          left: 10px;
+          padding: 20px;
+          max-width: 370px;
+          box-shadow: none;
+        }
+        .hero-button {
+          margin-top: 10px;
+        }
+        .sec-stn{
+          margin-top: 20px;
+          gap: 80px;
+          flex-wrap: wrap;
+        }
+        .services-image{
+          width: 250px;
+        }
+        .service-imgs{
+          align-items: center;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero-stn">
+        <div class="hero">
+          <video class="hero-img" autoplay muted loop playsinline>
+            <source src="images/video.mp4" type="video/mp4" />
+          </video>
+
+          <header>
+            <div class="logo-stn">
+              <h2 class="appname">JUSTIFY</h2>
+            </div>
+
+            <button class="phone-nav">MENU</button>
+
+            <nav class="navigation">
+              <div>
+                <a href="">Home</a>
+                <a href="">Services</a>
+                <a href="">Contact</a>
+                <a href="">Support</a>
+              </div>
+
+              <div class="header-btn">
+                <a href="login.html" class="header-btn1">Get Started</a>
+              </div>
+            </nav>
+          </header>
+
+          <div class="hero-content">
+            <h1 class="hero-title">TRAVEL CONVINIENTLY WITH JUSTIFY</h1>
+            <p class="hero-desc">
+              We make travel a lot easier and when it's come to travel
+              experience, justify is the perfrct match also with affordable
+              price, sure garautee
+            </p>
+            <input type="text" placeholder="Search" class="hero-search-bar" />
+            <button class="hero-button">Explore More</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-stn">
+        <div class="services-content">
+          <h1>Explore the World, Your Way</h1>
+          <p>
+            Discover beautiful destinations, explore new cultures, and create unforgettable memories with Justify. We make every journey simple, comfortable, and affordable, giving you the freedom to travel with confidence and enjoy every moment along the way.
+          </p>
+        </div>
+
+        <div class="service-imgs">
+          <div class="services-image">
+            <img class="ser-img" src="images/img5.jpg" alt="">
+          </div>
+
+          <div class="services-image">
+            <img class="ser-img" src="images/img4.png" alt="">
+          </div>
+
+          <div class="services-image">
+            <img class="ser-img" src="images/img3.jpeg" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section class=""></section>
+    </main>
+
+    <script>
+      const nav = document.querySelector(".navigation");
+      const phoneNav = document.querySelector(".phone-nav");
+
+      phoneNav.addEventListener("click", () => {
+        nav.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>
